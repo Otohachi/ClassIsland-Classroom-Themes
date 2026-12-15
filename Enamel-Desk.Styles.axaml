@@ -1,0 +1,92 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ci="http://classisland.tech/schemas/xaml/core"
+        xmlns:controls="clr-namespace:ClassIsland.Controls;assembly=ClassIsland"
+        xmlns:components="clr-namespace:ClassIsland.Controls.Components;assembly=ClassIsland"
+        xmlns:lessons="clr-namespace:ClassIsland.Core.Controls.LessonsControls;assembly=ClassIsland.Core">
+    <!-- Reuse the host theme’s native layout and notification state machine. -->
+    <StyleInclude Source="avares://ClassIsland/XamlThemes/FluentTheme/Styles.axaml"/>
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ci:ColorToColorPickerBrushConverter x:Key="ClassroomCustomColorConverter"/>
+            <ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary x:Key="Default">
+                <SolidColorBrush x:Key="ClassroomSurfaceBrush" Color="#FFF5DA"/>
+                <SolidColorBrush x:Key="ClassroomInkBrush" Color="#102E4A"/>
+                <SolidColorBrush x:Key="ClassroomRimBrush" Color="#1C466C"/>
+                <SolidColorBrush x:Key="ClassroomChipBrush" Color="#DCE9F2"/>
+                <SolidColorBrush x:Key="ClassroomChipInkBrush" Color="#123F67"/>
+                <SolidColorBrush x:Key="ClassroomProgressBrush" Color="#124369"/>
+                <SolidColorBrush x:Key="ClassroomAlertBrush" Color="#112F4B"/>
+                <SolidColorBrush x:Key="ClassroomAlertInkBrush" Color="#FDF5DD"/>
+                <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FDF5DD"/>
+                <SolidColorBrush x:Key="ClassroomPlateBrush" Color="#FFF5DA"/>
+            </ResourceDictionary>
+            <ResourceDictionary x:Key="Dark">
+                <SolidColorBrush x:Key="ClassroomSurfaceBrush" Color="#283643"/>
+                <SolidColorBrush x:Key="ClassroomInkBrush" Color="#FFF8E5"/>
+                <SolidColorBrush x:Key="ClassroomRimBrush" Color="#9BBCD0"/>
+                <SolidColorBrush x:Key="ClassroomChipBrush" Color="#3A5060"/>
+                <SolidColorBrush x:Key="ClassroomChipInkBrush" Color="#C4E9FF"/>
+                <SolidColorBrush x:Key="ClassroomProgressBrush" Color="#8ABFD9"/>
+                <SolidColorBrush x:Key="ClassroomAlertBrush" Color="#C0E9FF"/>
+                <SolidColorBrush x:Key="ClassroomAlertInkBrush" Color="#1F3040"/>
+                <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#1F3040"/>
+                <SolidColorBrush x:Key="ClassroomPlateBrush" Color="#283643"/>
+            </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <Style Selector="controls|MainWindowLine Border.line-background">
+        <Setter Property="Opacity" Value="1"/>
+        <Setter Property="Background" Value="{DynamicResource ClassroomPlateBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ClassroomRimBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BoxShadow" Value="0 0 0 0 #00000000"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine Border[(ci|MainWindowStylesAssist.IsCustomBackgroundColorEnabled)=True].line-background">
+        <Setter Property="Background" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundColor), Converter={StaticResource ClassroomCustomColorConverter}}"/>
+        <Setter Property="Opacity" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundOpacity), Mode=OneWay}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine /template/ Grid#GridContentRoot">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource ClassroomInkBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine /template/ Grid#GridOverlay">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource ClassroomInkBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine components|ClockComponent TextBlock">
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonControlExpanded#LessonControlExpandedRoot Panel#DetailedInfoTabControl TextBlock">
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonControlExpanded#LessonControlExpandedRoot Border#BorderStroke">
+        <Setter Property="Background" Value="{DynamicResource ClassroomSurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ClassroomProgressBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonControlExpanded#LessonControlExpandedRoot Border#BorderStroke TextBlock">
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource ClassroomInkBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonControlExpanded#LessonControlExpandedRoot ProgressBar#ProgressBar, controls|MainWindowLine /template/ ProgressBar#OverlayTimeProgressBar">
+        <Setter Property="Height" Value="2"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="Foreground" Value="{DynamicResource ClassroomProgressBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonsListBox ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ClassroomChipBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ClassroomProgressBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,2"/>
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource ClassroomChipInkBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine /template/ controls|SlantedMaskControl.mask-bg">
+        <Setter Property="Fill" Value="{DynamicResource ClassroomAlertBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine /template/ Border#OverlayMask">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource ClassroomAlertInkBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine /template/ ContentPresenter#OverlayMaskContent">
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource ClassroomAlertInkBrush}"/>
+    </Style>
+</Styles>
